@@ -18,6 +18,7 @@ tmp-clearbox/
 *.pof
 
 # ModelSim / simulation output
+simulation/
 simulation/modelsim/work/
 simulation/modelsim/rtl_work/
 *.wlf
