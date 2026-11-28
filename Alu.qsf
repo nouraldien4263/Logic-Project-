@@ -54,31 +54,38 @@ set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
-set_global_assignment -name VERILOG_FILE Div.v
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
-set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH BinToBCD_tb -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH Alu_tb -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME Div_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id Div_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME Div_tb -section_id Div_tb
-set_global_assignment -name VERILOG_FILE AddSub.v
 set_global_assignment -name EDA_TEST_BENCH_NAME AddSub_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id AddSub_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME AddSub_tb -section_id AddSub_tb
-set_global_assignment -name VERILOG_FILE Magnitude.v
 set_global_assignment -name EDA_TEST_BENCH_NAME Magnitude_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id Magnitude_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME Magnitude_tb -section_id Magnitude_tb
-set_global_assignment -name VERILOG_FILE BinToBCD.v
-set_global_assignment -name EDA_TEST_BENCH_FILE Div_tb.v -section_id Div_tb
-set_global_assignment -name EDA_TEST_BENCH_FILE AddSub_tb.v -section_id AddSub_tb
-set_global_assignment -name EDA_TEST_BENCH_FILE Magnitude_tb.v -section_id Magnitude_tb
 set_global_assignment -name EDA_TEST_BENCH_NAME BinToBCD_tb -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id BinToBCD_tb
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME BinToBCD_tb -section_id BinToBCD_tb
-set_global_assignment -name EDA_TEST_BENCH_FILE BinToBCD_tb.v -section_id BinToBCD_tb
+set_global_assignment -name VERILOG_FILE Decoder7447.v
+set_global_assignment -name VERILOG_FILE Multiplier.v
+set_global_assignment -name VERILOG_FILE Alu.v
+set_global_assignment -name VERILOG_FILE Div.v
+set_global_assignment -name VERILOG_FILE AddSub.v
+set_global_assignment -name VERILOG_FILE Magnitude.v
+set_global_assignment -name VERILOG_FILE BinToBCD.v
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name EDA_TEST_BENCH_FILE Div_tb.v -section_id Div_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE AddSub_tb.v -section_id AddSub_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE Magnitude_tb.v -section_id Magnitude_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE BinToBCD_tb.v -section_id BinToBCD_tb
+set_global_assignment -name EDA_TEST_BENCH_NAME Alu_tb -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id Alu_tb
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME Alu_tb -section_id Alu_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE Alu_tb.v -section_id Alu_tb
