@@ -30,4 +30,22 @@ module Alu (
     assign ZF  = (R == 8'b0);
     assign DZF = (S == 2'b01) && (B == 4'b0000);
 
-endmodule
+  // ---------------- Display chain (internal only) ----------------
+	  wire [6:0] r_mag;
+	  wire       r_neg;
+	  wire [3:0] r_tens, r_units;
+	  wire [6:0] seg_r_tens, seg_r_units;
+
+	  Magnitude   u_mag_r     (.X(R), .Mag(r_mag), .Neg(r_neg));
+	  BinToBCD    u_bcd_r     (.Bin(r_mag), .tens(r_tens), .units(r_units));
+	  Decoder7447 u_seg_r_t   (.BCD(r_tens),  .Seg(seg_r_tens));
+	  Decoder7447 u_seg_r_u   (.BCD(r_units), .Seg(seg_r_units));
+
+	  // Rem: sign-extend to 8 bits so the same Magnitude block works
+	  wire [6:0] rem_mag;
+	  wire       rem_neg;
+	  wire [6:0] seg_rem;
+
+	  Magnitude   u_mag_rem   (.X({{4{Rem[3]}}, Rem}), .Mag(rem_mag), .Neg(rem_neg));
+	  Decoder7447 u_seg_rem   (.BCD(rem_mag[3:0]), .Seg(seg_rem));
+  endmodule
