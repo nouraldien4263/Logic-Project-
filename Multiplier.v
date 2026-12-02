@@ -1,11 +1,10 @@
+`timescale 1ns/1ps
+
 module Multiplier (
-    input  wire [3:0] MA,
-    input  wire [3:0] MB,
-    input  wire       SA,
-    input  wire       SB,
-    output wire [6:0] MUL_M,
-    output wire       MUL_N
+    input  wire signed [3:0] A,
+    input  wire signed [3:0] B,
+    output wire signed [7:0] P
 );
-    assign MUL_M = MA * MB;   // Unsigned magnitude (max 8 * 8 = 64)
-    assign MUL_N = SA ^ SB;   // Sign bit (1 if negative)
+    // 4-bit signed x 4-bit signed produces at most 8 bits (-8 * -8 = +64, -8 * 7 = -56)
+    assign P = A * B;
 endmodule
